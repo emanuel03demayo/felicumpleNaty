@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Un Día Muy Especial para Ti!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Estilos Generales --- */
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            color: #4a4a4a;
+            text-align: center;
+            margin: 0;
+            padding: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Contenedor de la Tarjeta --- */
+        .elegant-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            padding: 50px 40px;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            animation: fadeInScale 1s ease-out forwards;
+            border: 2px solid #ffab91;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* --- Títulos --- */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 4.5em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #777;
+            font-size: 1.6em;
+            margin-top: 5px;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Imagen de la Cumpleañera --- */
+        .birthday-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 25px auto;
+            border: 6px solid #ff8a65;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .birthday-photo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* --- Mensaje Principal --- */
+        .elegant-message {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-top: 35px;
+            color: #555;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .elegant-message strong {
+            color: #d81b60;
+            font-weight: 700;
+        }
+
+        /* --- Botón de Confeti --- */
+        .confetti-button {
+            background-color: #ffab91;
+            color: #ffffff;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 35px;
+            font-size: 1.2em;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 6px 20px rgba(255, 171, 145, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 40px;
+        }
+
+        .confetti-button:hover {
+            background-color: #ff8a65;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 138, 101, 0.6);
+        }
+        
+        /* --- Estilos para el confeti --- */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: transparent;
+            animation: confetti-fall linear forwards;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-20px) rotateZ(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(1080deg);
+                opacity: 0;
+            }
+        }
+        
+        /* --- ESTILOS RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .elegant-card {
+                padding: 30px 20px;
+                width: 95%;
+            }
+
+            h1 {
+                font-size: 2.8em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .birthday-photo {
+                width: 160px;
+                height: 160px;
+                margin: 20px auto;
+            }
+
+            .elegant-message {
+                font-size: 1em;
+                line-height: 1.7;
+                max-width: 95%;
+            }
+            
+            .confetti-button {
+                padding: 12px 28px;
+                font-size: 1em;
+                margin-top: 30px;
+            }
+            
+        .musicButton:hover { background: rgba(255, 187, 0, 0.4); transform: scale(1.1); }
+        .musicButton svg { width: 24px; height: 24px; fill: #ffbb00; }
+        .playIcon, #pauseIcon { transition: opacity 0.3s ease; }
+        .pauseIcon { display: none; }
+
+        /* Capas de partículas */
+        .light {
+            position: fixed;
+            width: 0.8vmin;
+            height: 0.8vmin;
+            background-color: rgb(255, 251, 0);
+            border-radius: 50%;
+            filter: blur(0.15vmin);
+            animation: twinkle 6s linear infinite;
+            z-index: 1;
+        }
+
+        .flotantes-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .petalo {
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="birthday-song" loop hidden>
+        <source src="URL_DE_TU_CANCION.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="elegant-card">
+        <h1>¡Feliz Cumpleaños, Mi Querida Natalia!</h1>
+        <h2>Que la alegría y el amor te acompañen hoy y siempre</h2>
+        
+        <img src="./img/41d96c46-a258-4614-bd75-24c998843a06.jpg" height="250px" width="250px" alt="Foto de la cumpleañera" class="birthday-photo">
+        
+        <p class="elegant-message">
+¡Feliz vuelta al sol, Naty! Hoy el universo festeja porque un día como hoy nació una estrella con un brillo especial: tú. Cada año que pasa, tu luz se hace más intensa y hermosa.
+
+Que este nuevo ciclo sea como un lienzo en blanco para que pintes tus más grandes anhelos, y que cada día sea una pincelada de felicidad, amor y momentos que te roben el aliento. Gracias por ser tú, tan auténtica y especial.
+
+¡Que tengas el más mágico de los cumpleaños!          <br><br>
+            ¡Que tengas un día inolvidable!
+            <br>
+            Con todo mi corazón,
+            <br>
+            <strong>Y con mucho amor Emanuel</strong>
+        </p>
+
+        <button class="confetti-button" onclick="launchConfetti()">¡Haz Click para Celebrar!</button>
+       <div class="Boton de música"> <audio controls autoplay src="./audio/Trío Los Semejantes - Despierta y las mañanitas (Serenata a mi novia).mp4" type="audio/mpeg"  >Feliz cumpleaños mi vida </audio></div>
+    </div>
+
+    <script>
+       ocument.addEventListener('DOMContentLoaded', () => {
+            const startBtn = document.getElementById('startBtn');
+            const mainContainer = document.getElementById('mainContainer');
+            const music = document.getElementById('backgroundMusic');
+            const musicButton = document.getElementById('musicButton');
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+
+
+            }
+
+
+        // Función para lanzar el confeti
+        function launchConfetti() {
+            // Activa el sonido de la canción al hacer clic en el botón de celebrar
+            const song = document.getElementById('birthday-song');
+            if (song.paused) {
+                song.play();
+            }
+
+            const colors = ['#FFC107', '#FF4081', '#9C27B0', '#00BCD4', '#8BC34A', '#FF9800', '#F44336', '#E91E63', '#673AB7', '#2196F3'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = (Math.random() * -50) + 'px';
+                confetti.style.animationDuration = Math.random() * 4 + 3 + 's';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.opacity = 1;
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, parseFloat(confetti.style.animationDuration) * 1000 + (parseFloat(confetti.style.animationDelay) * 1000));
+            }
+        }
+    </script>
+
+</body>
+</html>
